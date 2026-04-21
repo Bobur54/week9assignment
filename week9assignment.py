@@ -10,9 +10,9 @@ class Component:
 class Assembly:
     title:str
     batch_size:int
-    components:list=field(defoult_factory=list)
-    total_price:float=field(int=False)
-    def __post_int__(self):
+    components:list=field(default_factory=list)
+    total_price:float=field(init=False)
+    def __post_init__(self):
         self._refresh()
     def _refresh(self):
         self.total_price = sum(c.total_price() for c in self.components)
